@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "nombre": "Pikachu",
+    "tipo": "Eléctrico",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+  },
+  {
+    "id": 2,
+    "nombre": "Charizard",
+    "tipo": "Fuego / Volador",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png"
+  },
+  {
+    "id": 3,
+    "nombre": "Blastoise",
+    "tipo": "Agua",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png"
+  },
+  {
+    "id": 4,
+    "nombre": "Venusaur",
+    "tipo": "Planta / Veneno",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png"
+  },
+  {
+    "id": 5,
+    "nombre": "Gengar",
+    "tipo": "Fantasma / Veneno",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png"
+  },
+  {
+    "id": 6,
+    "nombre": "Snorlax",
+    "tipo": "Normal",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png"
+  },
+  {
+    "id": 7,
+    "nombre": "Dragonite",
+    "tipo": "Dragón / Volador",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png"
+  },
+  {
+    "id": 8,
+    "nombre": "Mewtwo",
+    "tipo": "Psíquico",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png"
+  },
+  {
+    "id": 9,
+    "nombre": "Lucario",
+    "tipo": "Lucha / Acero",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png"
+  },
+  {
+    "id": 10,
+    "nombre": "Greninja",
+    "tipo": "Agua / Siniestro",
+    "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png"
+  }
+]
