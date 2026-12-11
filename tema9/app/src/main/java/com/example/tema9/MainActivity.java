@@ -2,6 +2,7 @@ package com.example.tema9;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,6 +13,7 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
+import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -31,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
     private RequestQueue cola;
     private List<Pokemon> listaPokemon;
     private PokemonAdapter adaptador;
+    private CircularProgressIndicator progressBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,23 +43,29 @@ public class MainActivity extends AppCompatActivity {
         RecyclerView rvPokemon = findViewById(R.id.rvPokemon);
         rvPokemon.setLayoutManager(new LinearLayoutManager(this));
 
+        progressBar = findViewById(R.id.progressBar);
+
         listaPokemon = new ArrayList<>();
         adaptador = new PokemonAdapter(listaPokemon);
         rvPokemon.setAdapter(adaptador);
 
         cola = Volley.newRequestQueue(this);
 
-
         cargarDesdeApi();
     }
 
     private void cargarDesdeApi() {
+        progressBar.setVisibility(View.VISIBLE);
         JsonArrayRequest peticion = new JsonArrayRequest(
                 Request.Method.GET, URL_LISTAR, null,
-                respuesta -> rellenarLista(respuesta),
+                respuesta -> {
+                    progressBar.setVisibility(View.GONE);
+                    rellenarLista(respuesta);
+                },
                 error -> {
+                    progressBar.setVisibility(View.GONE);
                     Log.e("API", "Error al pedir la lista de la API: " + error.toString());
-                    Toast.makeText(this, "No se ha podido conectar con el servidor, cargando datos locales...", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "No se ha podido conectar con el servidor", Toast.LENGTH_SHORT).show();
                     cargarDesdeLocal();
                 });
         cola.add(peticion);
@@ -70,15 +79,15 @@ public class MainActivity extends AppCompatActivity {
                 JSONObject objeto = array.getJSONObject(i);
                 int id = objeto.optInt("id", i + 1);
                 String nombre = objeto.has("nombre") ? objeto.getString("nombre") : objeto.optString("titulo", "Sin nombre");
-                String tipo = objeto.has("tipo") ? objeto.getString("tipo") : objeto.optString("plataforma", "");
+                String tipo = objeto.has("tipo") ? objeto.getString("tipo") : (objeto.has("anio") ? objeto.getString("anio") : objeto.optString("plataforma", ""));
                 String imagen = objeto.optString("imagen", "");
 
                 listaPokemon.add(new Pokemon(id, nombre, tipo, imagen));
             }
             adaptador.notifyDataSetChanged();
         } catch (JSONException e) {
-            Log.e("API", "JSON mal formado: " + e.getMessage());
-            Toast.makeText(this, "Los datos recibidos no son válidos", Toast.LENGTH_LONG).show();
+            Log.e("API", "Error leyendo el JSON: " + e.toString());
+            Toast.makeText(this, "Error al procesar los datos", Toast.LENGTH_SHORT).show();
         }
     }
 
