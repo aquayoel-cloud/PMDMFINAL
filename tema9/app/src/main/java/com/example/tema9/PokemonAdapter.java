@@ -1,5 +1,6 @@
 package com.example.tema9;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,7 +9,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import android.content.Intent;
+
 import com.bumptech.glide.Glide;
 
 import java.util.List;
@@ -38,9 +39,13 @@ public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.PokemonV
         Glide.with(holder.itemView)
                 .load(pokemon.getImagen())
                 .into(holder.ivImagen);
+
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(v.getContext(), DetalleActivity.class);
-            intent.putExtra("id", pokemon.getId());
+            intent.putExtra(DetalleActivity.EXTRA_ID, pokemon.getId());
+            intent.putExtra("nombre", pokemon.getNombre());
+            intent.putExtra("tipo", pokemon.getTipo());
+            intent.putExtra("imagen", pokemon.getImagen());
             v.getContext().startActivity(intent);
         });
     }
