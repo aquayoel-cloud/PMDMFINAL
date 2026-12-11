@@ -39,5 +39,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    implementation(libs.volley)
     implementation("com.github.bumptech.glide:glide:4.16.0")
 }
