@@ -8,7 +8,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
+import android.content.Intent;
 import com.bumptech.glide.Glide;
 
 import java.util.List;
@@ -38,6 +38,11 @@ public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.PokemonV
         Glide.with(holder.itemView)
                 .load(pokemon.getImagen())
                 .into(holder.ivImagen);
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DetalleActivity.class);
+            intent.putExtra("id", pokemon.getId());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
